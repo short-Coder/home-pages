@@ -1,26 +1,743 @@
 @import "tailwindcss";
 
+/* =========================
+   基本設定
+========================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #f7f7f5;
+  color: #1c1c1a;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans",
+    "Yu Gothic",
+    "YuGothic",
+    Meiryo,
+    sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #c9f2d5;
+  color: #16351f;
+}
+
+/* =========================
+   全体
+========================= */
+
+.site {
+  min-height: 100vh;
+  background: #f7f7f5;
+}
+
+/* =========================
+   ヘッダー
+========================= */
+
+.header {
+  width: 100%;
+  background: #f7f7f5;
+  border-bottom: 1px solid #e3e3df;
+}
+
+.header-inner {
+  width: min(1120px, calc(100% - 48px));
+  height: 76px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-logo {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+
+  font-size: 14px;
+  color: #666660;
+}
+
+.navigation a {
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.navigation a:hover {
+  color: #1c1c1a;
+}
+
+/* =========================
+   Hero
+========================= */
+
+.hero {
+  border-bottom: 1px solid #e3e3df;
+}
+
+.hero-inner {
+  width: min(1120px, calc(100% - 48px));
+  min-height: 650px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 0.85fr 1.5fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.hero-profile {
+  padding-right: 40px;
+  border-right: 1px solid #deded9;
+}
+
+.profile-image {
+  width: 128px;
+  height: 128px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 30px;
+
+  border-radius: 50%;
+  background: #1f2a23;
+
+  color: #f7f7f5;
+
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.profile-name {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.profile-divider {
+  color: #a1a19b;
+  font-weight: 400;
+}
+
+.profile-subtitle {
+  margin: 8px 0 0;
+
+  color: #777771;
+  font-size: 13px;
+}
+
+.hero-main {
+  padding: 40px 0;
+}
+
+.eyebrow {
+  margin: 0 0 20px;
+
+  color: #527b5c;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.hero h1 {
+  margin: 0;
+
+  color: #1b1b19;
+
+  font-size: clamp(44px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.06em;
+}
+
+.hero h1 span {
+  color: #3f704b;
+}
+
+.hero-text {
+  margin: 30px 0 0;
+
+  color: #666660;
+
+  font-size: 17px;
+  line-height: 2;
+}
+
+.primary-button {
+  width: fit-content;
+
+  margin-top: 36px;
+  padding: 14px 20px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  border-radius: 8px;
+
+  background: #1f2a23;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.primary-button:hover {
+  background: #314238;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   共通セクション
+========================= */
+
+.content-section,
+.links-section {
+  padding: 120px 0;
+}
+
+.section-inner {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.section-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+
+  margin-bottom: 60px;
+}
+
+.section-number {
+  padding-top: 5px;
+
+  color: #73917a;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.section-label {
+  margin: 0 0 8px;
+
+  color: #898983;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.section-title h2 {
+  margin: 0;
+
+  color: #1d1d1b;
+
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+/* =========================
+   プロフィール
+========================= */
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.4fr;
+  gap: 80px;
+}
+
+.profile-intro {
+  padding-top: 5px;
+}
+
+.large-text {
+  margin: 0 0 28px;
+
+  color: #252522;
+
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: -0.03em;
+}
+
+.large-text strong {
+  color: #3f704b;
+}
+
+.profile-intro > p:not(.large-text) {
+  margin: 0;
+
+  color: #74746e;
+
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.profile-detail {
+  padding-left: 50px;
+  border-left: 1px solid #deded9;
+
+  color: #62625d;
+
+  font-size: 16px;
+  line-height: 2;
+}
+
+.profile-detail p {
+  margin: 0 0 22px;
+}
+
+.profile-detail .profile-last {
+  margin-bottom: 0;
+  color: #30302d;
+}
+
+/* =========================
+   リンクセクション
+========================= */
+
+.links-section {
+  background: #eeeee9;
+  border-top: 1px solid #e1e1dc;
+  border-bottom: 1px solid #e1e1dc;
+}
+
+.links-list {
+  border-top: 1px solid #d8d8d2;
+}
+
+.link-item {
+  min-height: 150px;
+
+  display: grid;
+  grid-template-columns: 55px 70px 1fr 30px;
+  align-items: center;
+  gap: 28px;
+
+  padding: 28px 12px;
+
+  border-bottom: 1px solid #d8d8d2;
+
+  transition:
+    background 0.2s ease,
+    padding 0.2s ease;
+}
+
+.link-item:hover {
+  padding-left: 22px;
+  padding-right: 22px;
+
+  background: #f7f7f4;
+}
+
+.link-number {
+  color: #999992;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.service-mark {
+  width: 54px;
+  height: 54px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #d0d0ca;
+  border-radius: 10px;
+
+  background: #f7f7f5;
+
+  color: #272724;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.mark-Git {
+  font-size: 12px;
+}
+
+.mark-S {
+  font-size: 22px;
+}
+
+.mark-n {
+  font-family: Georgia, serif;
+  font-size: 25px;
+}
+
+.link-info {
+  min-width: 0;
+}
+
+.link-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.link-heading h3 {
+  margin: 0;
+
+  color: #222220;
+
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.link-badge {
+  padding: 4px 8px;
+
+  border-radius: 5px;
+
+  background: #dcefe1;
+  color: #477153;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.account-name {
+  margin: 5px 0 0;
+
+  color: #74746d;
+
+  font-size: 13px;
+}
+
+.link-description {
+  margin: 9px 0 0;
+
+  color: #666660;
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.link-arrow {
+  color: #888881;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.link-item:hover .link-arrow {
+  color: #3f704b;
+  transform: translateX(4px);
+}
+
+/* =========================
+   メッセージ
+========================= */
+
+.message-section {
+  padding: 150px 0;
+  background: #f7f7f5;
+}
+
+.message-inner {
+  width: min(900px, calc(100% - 48px));
+  margin: 0 auto;
+  text-align: center;
+}
+
+.message-label {
+  margin: 0 0 20px;
+
+  color: #6d8974;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.message-inner h2 {
+  margin: 0;
+
+  color: #242421;
+
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.05em;
+}
+
+/* =========================
+   フッター
+========================= */
+
+.footer {
+  background: #1f2a23;
+  color: #ffffff;
+}
+
+.footer-inner {
+  width: min(1120px, calc(100% - 48px));
+  min-height: 150px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.footer-name {
+  margin: 0;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.footer-description {
+  margin: 7px 0 0;
+
+  color: #aab7ad;
+
+  font-size: 12px;
+}
+
+.footer-copy {
+  margin: 0;
+
+  color: #9eaaa1;
+
+  font-size: 12px;
+}
+
+/* =========================
+   スマートフォン
+========================= */
+
+@media (max-width: 760px) {
+  .header-inner {
+    width: calc(100% - 32px);
+    height: 64px;
+  }
+
+  .navigation {
+    gap: 18px;
+    font-size: 12px;
+  }
+
+  .hero-inner {
+    width: calc(100% - 32px);
+    min-height: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 0;
+
+    padding: 80px 0 90px;
+  }
+
+  .hero-profile {
+    padding: 30px 0 35px;
+
+    border-right: none;
+    border-bottom: 1px solid #deded9;
+  }
+
+  .profile-image {
+    width: 92px;
+    height: 92px;
+
+    margin-bottom: 20px;
+
+    font-size: 23px;
+  }
+
+  .profile-name {
+    font-size: 18px;
+  }
+
+  .hero-main {
+    padding: 50px 0 0;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+    letter-spacing: -0.05em;
+  }
+
+  .hero-text {
+    font-size: 15px;
+  }
+
+  .pc-only {
+    display: none;
+  }
+
+  .content-section,
+  .links-section {
+    padding: 80px 0;
+  }
+
+  .section-inner {
+    width: calc(100% - 32px);
+  }
+
+  .section-title {
+    gap: 15px;
+    margin-bottom: 40px;
+  }
+
+  .section-title h2 {
+    font-size: 30px;
+  }
+
+  .profile-layout {
+    display: block;
+  }
+
+  .profile-intro {
+    margin-bottom: 45px;
+  }
+
+  .large-text {
+    font-size: 24px;
+  }
+
+  .profile-detail {
+    padding-left: 20px;
+  }
+
+  .link-item {
+    grid-template-columns: 45px 54px 1fr 20px;
+    gap: 14px;
+
+    min-height: 135px;
+
+    padding: 22px 5px;
+  }
+
+  .link-item:hover {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .service-mark {
+    width: 46px;
+    height: 46px;
+  }
+
+  .link-heading h3 {
+    font-size: 16px;
+  }
+
+  .link-description {
+    font-size: 12px;
+  }
+
+  .link-number {
+    font-size: 11px;
+  }
+
+  .message-section {
+    padding: 100px 0;
+  }
+
+  .message-inner {
+    width: calc(100% - 32px);
+  }
+
+  .message-inner h2 {
+    font-size: 32px;
+  }
+
+  .footer-inner {
+    width: calc(100% - 32px);
+
+    min-height: 160px;
+
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+  }
+}
+
+/* =========================
+   小さいスマートフォン
+========================= */
+
+@media (max-width: 420px) {
+  .navigation {
+    gap: 12px;
+  }
+
+  .navigation a {
+    font-size: 11px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .profile-name {
+    font-size: 16px;
+  }
+
+  .link-item {
+    grid-template-columns: 38px 46px 1fr 16px;
+    gap: 10px;
+  }
+
+  .link-description {
+    line-height: 1.5;
+  }
+
+  .link-arrow svg {
+    width: 15px;
+    height: 15px;
+  }
 }
